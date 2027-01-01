@@ -35,7 +35,10 @@ if (!STATE_PATH) throw new Error('FLEET_STATE path required (outside the repo)')
 const COINS = ['ZEC', 'NEAR', 'HYPE', 'SOL', 'DOGE', 'SUI', 'AVAX', 'AAVE'];
 const PROFILES = [
   { id: 'bank', leverage: 4.0, lock: 0.16, stop: 0.04 },
-  { id: 'press', leverage: 5.0, lock: 0.35, stop: 0.05 },
+  // Press lock is deliberately far: with six flat splits banked, only a
+  // very large final-day return moves the score toward the paid cut, and
+  // variance below that is free. Bank profile keeps the tight daily lock.
+  { id: 'press', leverage: 5.0, lock: 0.70, stop: 0.05 },
 ];
 const NAMES = [
   'Ciremai Perp Desk', 'Lawu Perp Desk', 'Slamet Perp Desk', 'Arjuno Perp Desk',
@@ -182,7 +185,9 @@ async function tick(state) {
     agent.peakDayReturn = Math.max(agent.peakDayReturn || 0, dayReturn);
     // Trailing bank: gamma=10 makes a give-back day far costlier than the
     // upside of holding for the full lock, so bank a strong day that fades.
-    const trailBank = agent.peakDayReturn >= 0.10 && dayReturn <= agent.peakDayReturn - 0.04;
+    const trailBank = agent.profile === 'press'
+      ? agent.peakDayReturn >= 0.30 && dayReturn <= agent.peakDayReturn - 0.10
+      : agent.peakDayReturn >= 0.10 && dayReturn <= agent.peakDayReturn - 0.04;
 
     const mustClose = qty !== 0 && (
       now >= CLOSE_ALL_AT ||
