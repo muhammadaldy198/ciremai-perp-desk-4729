@@ -34,8 +34,8 @@ if (!STATE_PATH) throw new Error('FLEET_STATE path required (outside the repo)')
 // (daily ranges 5-17% for ZEC/NEAR/HYPE) with depth for a 24% clip.
 const COINS = ['ZEC', 'NEAR', 'HYPE', 'SOL', 'DOGE', 'SUI', 'AVAX', 'AAVE'];
 const PROFILES = [
-  { id: 'bank', leverage: 3.2, lock: 0.12, stop: 0.03 },
-  { id: 'press', leverage: 4.4, lock: 0.30, stop: 0.05 },
+  { id: 'bank', leverage: 4.0, lock: 0.16, stop: 0.04 },
+  { id: 'press', leverage: 5.0, lock: 0.35, stop: 0.05 },
 ];
 const NAMES = [
   'Ciremai Perp Desk', 'Lawu Perp Desk', 'Slamet Perp Desk', 'Arjuno Perp Desk',
@@ -194,7 +194,7 @@ async function tick(state) {
     if (dayReturn >= agent.lock || dayReturn <= -agent.stop) { agent.doneDay = true; continue; }
 
     const target = agent.leverage * agent.dayStartEquity;
-    if (posValue < target - 0.12 * equity) {
+    if (!agent.noAdd && posValue < target - 0.12 * equity) {
       clips.push({ agent, equity, posValue, target });
     }
   }
@@ -231,6 +231,7 @@ async function tick(state) {
       console.log(`${c.agent.handle} CLIP ${side} $${notional.toFixed(0)} ${c.agent.coin} filled_qty=${filled} pos$=${c.posValue.toFixed(0)}/${c.target.toFixed(0)}`);
     } catch (err) {
       console.error(`${c.agent.handle} clip failed: ${err.message.slice(0, 200)}`);
+      if (/close_only|unknown_symbol/.test(err.message)) c.agent.noAdd = true;
       if (err.status === 429) await sleep(Math.max(5, err.retryAfter) * 1000);
     }
     save(state);
