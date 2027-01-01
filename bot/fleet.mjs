@@ -193,7 +193,7 @@ async function tick(state) {
     if (agent.doneDay || now >= CLOSE_ALL_AT || minutesToMidnight < 20) continue;
     if (dayReturn >= agent.lock || dayReturn <= -agent.stop) { agent.doneDay = true; continue; }
 
-    const target = agent.leverage * agent.dayStartEquity;
+    const target = agent.leverage * Math.min(agent.dayStartEquity, equity) * 0.98;
     if (!agent.noAdd && posValue < target - 0.12 * equity) {
       clips.push({ agent, equity, posValue, target });
     }
