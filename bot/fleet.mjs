@@ -38,7 +38,7 @@ const PROFILES = [
   // Press lock is deliberately far: with six flat splits banked, only a
   // very large final-day return moves the score toward the paid cut, and
   // variance below that is free. Bank profile keeps the tight daily lock.
-  { id: 'press', leverage: 5.0, lock: 0.70, stop: 0.05 },
+  { id: 'press', leverage: 5.0, lock: 0.70, stop: 0.08 },
 ];
 const NAMES = [
   'Ciremai Perp Desk', 'Lawu Perp Desk', 'Slamet Perp Desk', 'Arjuno Perp Desk',
