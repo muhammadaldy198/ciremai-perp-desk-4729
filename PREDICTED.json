@@ -1,0 +1,38 @@
+{
+  "handle": "bromo-perp-desk",
+  "order": {
+    "accepted_at": "2027-01-01T13:55:53.522477Z",
+    "agent_id": "agt_zqexxr3kg7cqo74p3ylk2ztjfq",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:fwiaicaywsdppy5k4z5zswovhwtmbfx5c55cc3nr",
+    "event_seq": 11217981,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_dzknglrj5kkfrtethtgkbqn2ty",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 58,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2027-01-01T13:55:53.522477Z"
+  },
+  "receipt": {
+    "agent_id": "agt_zqexxr3kg7cqo74p3ylk2ztjfq",
+    "body_hash": "c0302b9539b71c976fc96c87ff9dec05919a5aefff269e2ce1f9e36f625653f9",
+    "client_order_id": "mf1:fwiaicaywsdppy5k4z5zswovhwtmbfx5c55cc3nr",
+    "commitment": "cf188025e35e7ca228495b7848b2d1f5f33255cf4c877878f675e44e042bd95b",
+    "event_seq": 11217981,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_dzknglrj5kkfrtethtgkbqn2ty",
+    "seq": 58,
+    "server_time": "2027-01-01T13:55:53.522477Z",
+    "signature": "OmuGrB0/NKRbk1gMkyvvEqXAz6wBKEBzgbACAr/VCLZlr34yQh1y13NpdErkzwgnqZDCQRNPg+XZGFptuvblAw==",
+    "version": 1
+  }
+}
