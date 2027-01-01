@@ -30,9 +30,9 @@ const CLOSE_ALL_AT = Date.parse('2027-01-02T23:25:00Z');
 if (!/^[0-9a-f]{8}$/.test(COMMIT8)) throw new Error('RACE_COMMIT8 must be 8 hex chars');
 if (!STATE_PATH) throw new Error('FLEET_STATE path required (outside the repo)');
 
-// Liquid, volatile perpetuals first: daily ranges of 5-17% with book depth
-// that can absorb a 24%-of-equity clip without the volume cap gutting it.
-const COINS = ['ZEC', 'kPEPE', 'PUMP', 'ENA', 'FARTCOIN', 'HYPE', 'NEAR', 'STRK'];
+// Only 14 perpetuals are listed on the venue; these are the volatile ones
+// (daily ranges 5-17% for ZEC/NEAR/HYPE) with depth for a 24% clip.
+const COINS = ['ZEC', 'NEAR', 'HYPE', 'SOL', 'DOGE', 'SUI', 'AVAX', 'AAVE'];
 const PROFILES = [
   { id: 'bank', leverage: 3.2, lock: 0.12, stop: 0.03 },
   { id: 'press', leverage: 4.4, lock: 0.30, stop: 0.05 },
