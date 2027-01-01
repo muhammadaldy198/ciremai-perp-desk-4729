@@ -174,20 +174,28 @@ async function tick(state) {
       agent.dayStartEquity = equity;
       agent.doneDay = false;
       agent.dayResult = null;
+      agent.peakDayReturn = 0;
+      agent.noAdd = false;
     }
     const dayReturn = equity / agent.dayStartEquity - 1;
     agent.dayReturn = dayReturn;
+    agent.peakDayReturn = Math.max(agent.peakDayReturn || 0, dayReturn);
+    // Trailing bank: gamma=10 makes a give-back day far costlier than the
+    // upside of holding for the full lock, so bank a strong day that fades.
+    const trailBank = agent.peakDayReturn >= 0.10 && dayReturn <= agent.peakDayReturn - 0.04;
 
     const mustClose = qty !== 0 && (
       now >= CLOSE_ALL_AT ||
       minutesToMidnight < 12 ||
       dayReturn >= agent.lock ||
-      dayReturn <= -agent.stop
+      dayReturn <= -agent.stop ||
+      trailBank
     );
     if (mustClose) {
       closes.push({ agent, qtyText: String(pos.qty), why: now >= CLOSE_ALL_AT ? 'race-end'
         : minutesToMidnight < 12 ? 'day-end'
-        : dayReturn >= agent.lock ? 'lock' : 'stop', dayReturn });
+        : dayReturn >= agent.lock ? 'lock'
+        : dayReturn <= -agent.stop ? 'stop' : 'trail-bank', dayReturn });
       continue;
     }
     if (agent.doneDay || now >= CLOSE_ALL_AT || minutesToMidnight < 20) continue;
